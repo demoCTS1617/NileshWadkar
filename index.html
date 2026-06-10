@@ -1,0 +1,1993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nilesh Wadkar — AI-Driven QA Solutions Architect</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Figtree:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0f1f3d;
+  --navy-mid: #1a3260;
+  --navy-light: #234080;
+  --blue: #1e4db7;
+  --blue-bright: #2563eb;
+  --sky: #3b82f6;
+  --sky-light: #60a5fa;
+  --accent: #f59e0b;
+  --accent-light: #fcd34d;
+  --white: #ffffff;
+  --off-white: #f8fafc;
+  --gray-50: #f1f5f9;
+  --gray-100: #e2e8f0;
+  --gray-200: #cbd5e1;
+  --gray-400: #94a3b8;
+  --gray-500: #64748b;
+  --gray-600: #475569;
+  --gray-700: #334155;
+  --gray-800: #1e293b;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --text-light: #64748b;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --shadow-sm: 0 1px 3px rgba(15,31,61,0.08), 0 1px 2px rgba(15,31,61,0.04);
+  --shadow-md: 0 4px 12px rgba(15,31,61,0.1), 0 2px 6px rgba(15,31,61,0.06);
+  --shadow-lg: 0 10px 30px rgba(15,31,61,0.12), 0 4px 12px rgba(15,31,61,0.06);
+  --shadow-xl: 0 20px 60px rgba(15,31,61,0.15);
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Figtree', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --radius: 4px;
+  --radius-lg: 8px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--white);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--gray-50); }
+::-webkit-scrollbar-thumb { background: var(--navy-mid); border-radius: 3px; }
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 200;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5%;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+nav.scrolled {
+  box-shadow: 0 2px 20px rgba(15,31,61,0.1);
+  border-bottom-color: var(--border-strong);
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+}
+
+.nav-logo-mark {
+  width: 36px;
+  height: 36px;
+  background: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 2px;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--white);
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+
+.nav-logo-name {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--navy);
+  letter-spacing: 0.01em;
+}
+
+.nav-logo-title {
+  font-size: 0.72rem;
+  color: var(--text-light);
+  letter-spacing: 0.04em;
+  margin-top: -2px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  padding: 0.45rem 0.9rem;
+  border-radius: 3px;
+  transition: all 0.2s;
+}
+
+.nav-links a:hover {
+  color: var(--blue);
+  background: rgba(37,99,235,0.06);
+}
+
+.nav-cta {
+  background: var(--navy) !important;
+  color: var(--white) !important;
+  padding: 0.5rem 1.2rem !important;
+  border-radius: 3px !important;
+  margin-left: 0.5rem;
+  font-weight: 500 !important;
+  transition: all 0.25s !important;
+}
+
+.nav-cta:hover {
+  background: var(--blue) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(30,77,183,0.3) !important;
+}
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  padding: 68px 0 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--navy);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-pattern {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.hero-glow {
+  position: absolute;
+  top: -10%;
+  right: -5%;
+  width: 55%;
+  height: 130%;
+  background: radial-gradient(ellipse at center, rgba(37,99,235,0.22) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.hero-glow2 {
+  position: absolute;
+  bottom: -20%;
+  left: -10%;
+  width: 40%;
+  height: 80%;
+  background: radial-gradient(ellipse at center, rgba(245,158,11,0.08) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.hero-main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  padding: 5% 7% 4%;
+  gap: 5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(245,158,11,0.15);
+  border: 1px solid rgba(245,158,11,0.3);
+  color: var(--accent-light);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.4rem 1rem;
+  border-radius: 2px;
+  margin-bottom: 1.8rem;
+  opacity: 0;
+  animation: fadeUp 0.7s ease 0.2s forwards;
+}
+
+.hero-badge-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: pulse 2s ease infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(0.8); }
+}
+
+.hero-name {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 4.5vw, 4.2rem);
+  font-weight: 400;
+  color: var(--white);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.4rem;
+  opacity: 0;
+  animation: fadeUp 0.7s ease 0.35s forwards;
+}
+
+.hero-headline {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.2vw, 2rem);
+  font-weight: 400;
+  color: var(--sky-light);
+  line-height: 1.3;
+  margin-bottom: 1.8rem;
+  opacity: 0;
+  animation: fadeUp 0.7s ease 0.5s forwards;
+}
+
+.hero-divider {
+  width: 48px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--sky));
+  margin-bottom: 1.8rem;
+  opacity: 0;
+  animation: fadeUp 0.7s ease 0.55s forwards;
+}
+
+.hero-desc {
+  font-size: 1.05rem;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.85;
+  max-width: 520px;
+  margin-bottom: 2.5rem;
+  font-weight: 300;
+  opacity: 0;
+  animation: fadeUp 0.7s ease 0.65s forwards;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.7s ease 0.8s forwards;
+}
+
+.btn-primary {
+  background: var(--blue-bright);
+  color: var(--white);
+  padding: 0.85rem 1.9rem;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  border-radius: 3px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.25s;
+  box-shadow: 0 4px 16px rgba(37,99,235,0.4);
+}
+
+.btn-primary:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(37,99,235,0.45);
+}
+
+.btn-outline {
+  background: transparent;
+  color: rgba(255,255,255,0.85);
+  padding: 0.85rem 1.9rem;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  border: 1px solid rgba(255,255,255,0.25);
+  cursor: pointer;
+  border-radius: 3px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.25s;
+}
+
+.btn-outline:hover {
+  border-color: rgba(255,255,255,0.6);
+  color: var(--white);
+  background: rgba(255,255,255,0.07);
+  transform: translateY(-2px);
+}
+
+.hero-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  animation: fadeIn 1s ease 0.4s forwards;
+}
+
+.metrics-card {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+.metrics-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.metrics-title {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+}
+
+.metrics-status {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: #4ade80;
+  letter-spacing: 0.08em;
+}
+
+.status-dot {
+  width: 5px;
+  height: 5px;
+  background: #4ade80;
+  border-radius: 50%;
+  animation: pulse 2s ease infinite;
+}
+
+.metric-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: rgba(255,255,255,0.07);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 1px;
+}
+
+.metric-row:last-child { margin-bottom: 0; }
+
+.metric-cell {
+  background: rgba(15,31,61,0.5);
+  padding: 1.2rem 1.4rem;
+  transition: background 0.25s;
+}
+
+.metric-cell:hover { background: rgba(37,99,235,0.15); }
+
+.metric-value {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 500;
+  color: var(--white);
+  line-height: 1;
+  margin-bottom: 0.3rem;
+}
+
+.metric-value span {
+  color: var(--accent);
+}
+
+.metric-label {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: rgba(255,255,255,0.35);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* ── TRUST BAR ── */
+.trust-bar {
+  background: rgba(15,31,61,0.7);
+  border-top: 1px solid rgba(255,255,255,0.07);
+  padding: 1.2rem 7%;
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.trust-label {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.trust-clients {
+  display: flex;
+  gap: 2.5rem;
+  align-items: center;
+  overflow: hidden;
+}
+
+.trust-client {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.28);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  transition: color 0.3s;
+}
+
+.trust-client:hover { color: rgba(255,255,255,0.6); }
+
+/* ── SECTION COMMON ── */
+section { padding: 96px 8%; }
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--blue-bright);
+  margin-bottom: 1rem;
+}
+
+.section-eyebrow::before {
+  content: '';
+  width: 20px;
+  height: 2px;
+  background: var(--blue-bright);
+  border-radius: 1px;
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3vw, 2.8rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--navy);
+  margin-bottom: 1rem;
+  letter-spacing: -0.01em;
+}
+
+.section-heading em {
+  font-style: italic;
+  color: var(--blue-bright);
+}
+
+.section-sub {
+  font-size: 1rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+  max-width: 560px;
+}
+
+/* ── ABOUT ── */
+#about {
+  background: var(--off-white);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 6rem;
+  align-items: start;
+}
+
+.about-sidebar {}
+
+.profile-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 1.5rem;
+}
+
+.profile-banner {
+  height: 80px;
+  background: linear-gradient(135deg, var(--navy), var(--navy-mid), var(--blue));
+  position: relative;
+}
+
+.profile-banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.profile-avatar {
+  width: 72px;
+  height: 72px;
+  background: var(--white);
+  border: 3px solid var(--white);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin: -36px 1.5rem 0;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 4px 12px rgba(15,31,61,0.15);
+}
+
+.profile-info {
+  padding: 0.8rem 1.5rem 1.5rem;
+}
+
+.profile-name {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--navy);
+  margin-bottom: 0.2rem;
+}
+
+.profile-title {
+  font-size: 0.78rem;
+  color: var(--text-light);
+  margin-bottom: 1.2rem;
+}
+
+.profile-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.ptag {
+  background: rgba(30,77,183,0.07);
+  color: var(--blue);
+  font-size: 0.7rem;
+  font-weight: 500;
+  padding: 0.3rem 0.7rem;
+  border-radius: 2px;
+  border: 1px solid rgba(30,77,183,0.15);
+}
+
+.about-quick-stats {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.quick-stat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.2s;
+}
+
+.quick-stat:last-child { border-bottom: none; }
+.quick-stat:hover { background: var(--gray-50); }
+
+.qs-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.qs-val {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--navy);
+}
+
+.about-content {}
+
+.about-content p {
+  color: var(--text-muted);
+  font-size: 0.97rem;
+  line-height: 1.9;
+  margin-bottom: 1.2rem;
+}
+
+.highlight-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+  margin-top: 2.5rem;
+}
+
+.highlight-box {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.3rem;
+  border-left: 3px solid var(--blue-bright);
+  transition: all 0.25s;
+  box-shadow: var(--shadow-sm);
+}
+
+.highlight-box:hover {
+  border-left-color: var(--accent);
+  transform: translateX(3px);
+  box-shadow: var(--shadow-md);
+}
+
+.hb-label {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-light);
+  margin-bottom: 0.35rem;
+}
+
+.hb-val {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+/* ── INNOVATION ── */
+#innovation {
+  background: var(--white);
+}
+
+.inno-intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 4rem;
+  margin-bottom: 4rem;
+  flex-wrap: wrap;
+}
+
+.inno-intro-text { max-width: 500px; }
+
+.innovation-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.inno-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2.2rem 2.2rem 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s;
+  box-shadow: var(--shadow-sm);
+}
+
+.inno-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--navy), var(--blue-bright));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s;
+}
+
+.inno-card:hover {
+  border-color: rgba(30,77,183,0.2);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px);
+}
+
+.inno-card:hover::before { transform: scaleX(1); }
+
+.inno-num {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 500;
+  color: var(--gray-400);
+  letter-spacing: 0.14em;
+  margin-bottom: 1.2rem;
+}
+
+.inno-icon-wrap {
+  width: 48px;
+  height: 48px;
+  background: rgba(37,99,235,0.08);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.2rem;
+  font-size: 1.5rem;
+  transition: background 0.3s;
+}
+
+.inno-card:hover .inno-icon-wrap { background: rgba(37,99,235,0.14); }
+
+.inno-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--navy);
+  margin-bottom: 0.8rem;
+  line-height: 1.3;
+}
+
+.inno-desc {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.75;
+  margin-bottom: 1.2rem;
+}
+
+.inno-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: rgba(30,77,183,0.07);
+  border: 1px solid rgba(30,77,183,0.15);
+  color: var(--blue-bright);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.7rem;
+  border-radius: 2px;
+}
+
+/* ── SERVICES ── */
+#services {
+  background: var(--navy);
+  position: relative;
+  overflow: hidden;
+}
+
+#services::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.services-intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 4rem;
+  gap: 3rem;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+
+.services-intro .section-heading { color: var(--white); }
+.services-intro .section-eyebrow { color: var(--accent-light); }
+.services-intro .section-eyebrow::before { background: var(--accent); }
+.services-intro .section-sub { color: rgba(255,255,255,0.55); max-width: 400px; }
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.service-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+  transition: all 0.35s;
+  position: relative;
+  overflow: hidden;
+}
+
+.service-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--blue-bright), var(--accent));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s;
+}
+
+.service-card:hover {
+  background: rgba(255,255,255,0.07);
+  border-color: rgba(37,99,235,0.35);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+  transform: translateY(-3px);
+}
+
+.service-card:hover::after { transform: scaleX(1); }
+
+.sv-num {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: rgba(255,255,255,0.25);
+  letter-spacing: 0.14em;
+  margin-bottom: 1.5rem;
+}
+
+.sv-icon {
+  font-size: 2rem;
+  margin-bottom: 1.2rem;
+  display: block;
+  line-height: 1;
+}
+
+.sv-title {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 400;
+  color: var(--white);
+  margin-bottom: 1.8rem;
+  line-height: 1.25;
+}
+
+.sv-row { margin-bottom: 1.1rem; }
+
+.sv-row-label {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  margin-bottom: 0.3rem;
+}
+
+.sv-row-text {
+  font-size: 0.86rem;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.7;
+}
+
+/* ── CLIENTS ── */
+#clients {
+  background: var(--off-white);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+}
+
+.clients-sub {
+  font-size: 0.92rem;
+  color: var(--text-light);
+  margin-bottom: 3.5rem;
+  font-style: italic;
+}
+
+.clients-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: 2.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.client-cell {
+  background: var(--white);
+  padding: 2rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.25s;
+}
+
+.client-cell:hover { background: rgba(37,99,235,0.04); }
+
+.client-name {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--gray-400);
+  letter-spacing: 0.02em;
+  transition: color 0.25s;
+}
+
+.client-cell:hover .client-name { color: var(--navy-mid); }
+
+.clients-note {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-light);
+  letter-spacing: 0.1em;
+}
+
+/* ── CASE STUDIES ── */
+#cases {
+  background: var(--white);
+}
+
+.cases-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.case-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2.2rem;
+  transition: all 0.3s;
+  box-shadow: var(--shadow-sm);
+}
+
+.case-card:hover {
+  border-color: rgba(30,77,183,0.2);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px);
+}
+
+.case-tag {
+  background: rgba(15,31,61,0.07);
+  color: var(--navy-mid);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.7rem;
+  border-radius: 2px;
+  display: inline-block;
+  margin-bottom: 1.3rem;
+  border: 1px solid rgba(15,31,61,0.12);
+}
+
+.case-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--navy);
+  margin-bottom: 1.8rem;
+  line-height: 1.3;
+}
+
+.case-section { margin-bottom: 1.1rem; }
+
+.case-section-label {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--text-light);
+  margin-bottom: 0.35rem;
+}
+
+.case-section-text {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.75;
+}
+
+.case-result {
+  margin-top: 1.5rem;
+  padding: 1.1rem;
+  background: rgba(15,31,61,0.04);
+  border-left: 3px solid var(--blue-bright);
+  border-radius: 0 3px 3px 0;
+}
+
+.case-result .case-section-label { color: var(--blue-bright); }
+.case-result .case-section-text { color: var(--navy); font-weight: 500; }
+
+/* ── SKILLS ── */
+#skills {
+  background: var(--off-white);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.skill-group {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.skill-group:hover {
+  border-color: rgba(37,99,235,0.25);
+  box-shadow: var(--shadow-md);
+}
+
+.skill-group-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--blue-bright);
+  margin-bottom: 1.3rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.skill-group-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.skill-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.skill-pill {
+  font-size: 0.79rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: var(--gray-50);
+  border: 1px solid var(--border);
+  padding: 0.42rem 0.9rem;
+  border-radius: 3px;
+  transition: all 0.22s;
+  cursor: default;
+}
+
+.skill-pill:hover {
+  background: rgba(37,99,235,0.07);
+  border-color: rgba(37,99,235,0.25);
+  color: var(--blue-bright);
+  transform: translateY(-1px);
+}
+
+/* ── TESTIMONIALS ── */
+#testimonials {
+  background: var(--white);
+}
+
+.testi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.testi-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2.2rem;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s;
+  position: relative;
+}
+
+.testi-card:hover {
+  border-color: rgba(30,77,183,0.2);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-3px);
+}
+
+.testi-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.2rem;
+}
+
+.testi-stars {
+  color: var(--accent);
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+}
+
+.testi-quote-mark {
+  font-family: var(--font-display);
+  font-size: 4rem;
+  color: rgba(37,99,235,0.1);
+  line-height: 1;
+  margin-bottom: -0.5rem;
+}
+
+.testi-text {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.85;
+  margin-bottom: 1.8rem;
+  font-style: italic;
+}
+
+.testi-divider {
+  height: 1px;
+  background: var(--border);
+  margin-bottom: 1.2rem;
+}
+
+.testi-author {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.testi-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--navy), var(--blue-bright));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--white);
+  flex-shrink: 0;
+  letter-spacing: 0.02em;
+}
+
+.testi-name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.testi-role {
+  font-size: 0.74rem;
+  color: var(--text-light);
+  margin-top: 0.1rem;
+}
+
+/* ── CONTACT ── */
+#contact {
+  background: var(--navy);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+#contact::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+#contact::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  width: 60%;
+  height: 100%;
+  background: radial-gradient(ellipse, rgba(37,99,235,0.15) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.contact-inner {
+  max-width: 740px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.contact-headline {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
+  font-weight: 400;
+  color: var(--white);
+  line-height: 1.15;
+  margin-bottom: 1.3rem;
+  letter-spacing: -0.01em;
+}
+
+.contact-headline em {
+  font-style: italic;
+  color: var(--sky-light);
+}
+
+.contact-sub {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.55);
+  margin-bottom: 3rem;
+  line-height: 1.8;
+}
+
+.contact-links {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 500;
+  padding: 0.8rem 1.4rem;
+  border: 1px solid rgba(255,255,255,0.16);
+  border-radius: 3px;
+  transition: all 0.25s;
+}
+
+.contact-link:hover {
+  border-color: rgba(255,255,255,0.45);
+  color: var(--white);
+  background: rgba(255,255,255,0.07);
+  transform: translateY(-2px);
+}
+
+.contact-icon {
+  width: 30px;
+  height: 30px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+}
+
+.contact-btns {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: rgba(7,13,30,1);
+  border-top: 1px solid rgba(255,255,255,0.07);
+  padding: 2.5rem 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.footer-brand-name {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: rgba(255,255,255,0.8);
+  font-weight: 400;
+  margin-bottom: 0.2rem;
+}
+
+.footer-brand-title {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 0.04em;
+}
+
+.footer-links {
+  display: flex;
+  gap: 1.8rem;
+}
+
+.footer-links a {
+  color: rgba(255,255,255,0.35);
+  text-decoration: none;
+  font-size: 0.8rem;
+  letter-spacing: 0.03em;
+  transition: color 0.2s;
+}
+
+.footer-links a:hover { color: rgba(255,255,255,0.75); }
+
+.footer-copy {
+  font-size: 0.73rem;
+  color: rgba(255,255,255,0.2);
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  .hero-main { grid-template-columns: 1fr; padding: 8% 6% 5%; gap: 3rem; }
+  .metrics-card { max-width: 100%; }
+  .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .innovation-grid { grid-template-columns: 1fr; }
+  .services-grid { grid-template-columns: 1fr; }
+  .cases-grid { grid-template-columns: 1fr; }
+  .clients-grid { grid-template-columns: repeat(4, 1fr); }
+  .testi-grid { grid-template-columns: 1fr; }
+  .skills-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  nav { padding: 0 4%; }
+  section { padding: 70px 5%; }
+  .nav-links { display: none; }
+  .trust-bar { padding: 1rem 5%; gap: 1.5rem; }
+  .trust-clients { gap: 1.5rem; }
+  .clients-grid { grid-template-columns: repeat(3, 1fr); }
+  footer { flex-direction: column; text-align: center; }
+  .footer-links { justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">
+    <div class="nav-logo-mark">NW</div>
+    <div>
+      <div class="nav-logo-name">Nilesh Wadkar</div>
+      <div class="nav-logo-title">AI-QA Architect · Consultant</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#innovation">Innovation</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#cases">Case Studies</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact" class="nav-cta">Let's Talk</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+
+  <div class="hero-main">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <div class="hero-badge-dot"></div>
+        Available for Consulting &amp; Training Engagements
+      </div>
+      <h1 class="hero-name">Nilesh Wadkar</h1>
+      <div class="hero-headline">AI-Driven QA Solutions Architect<br>&amp; Corporate Trainer</div>
+      <div class="hero-divider"></div>
+      <p class="hero-desc">25+ years transforming enterprise quality engineering through AI-powered automation, agentic QA pipelines, and high-impact corporate training programs. Trusted by 150+ global organizations.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11.5 19.79 19.79 0 01.07 2.86 2 2 0 012 .68h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.17a16 16 0 006.72 6.72l1.56-1.56a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          Book a Consultation
+        </a>
+        <a href="#cases" class="btn-outline">
+          View Case Studies
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="metrics-card">
+        <div class="metrics-header">
+          <span class="metrics-title">Career Impact Overview</span>
+          <span class="metrics-status"><span class="status-dot"></span>Active</span>
+        </div>
+        <div class="metric-row">
+          <div class="metric-cell">
+            <div class="metric-value"><span data-target="25">0</span><span style="font-size:1.2rem;">+</span></div>
+            <div class="metric-label">Years Experience</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-value"><span data-target="150">0</span><span style="font-size:1.2rem;">+</span></div>
+            <div class="metric-label">Global Clients</div>
+          </div>
+        </div>
+        <div class="metric-row">
+          <div class="metric-cell">
+            <div class="metric-value"><span data-target="20">0</span><span style="font-size:1.2rem;">k+</span></div>
+            <div class="metric-label">Engineers Trained</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-value"><span data-target="40">0</span><span style="font-size:1.2rem;">+</span></div>
+            <div class="metric-label">Countries Reached</div>
+          </div>
+        </div>
+        <div class="metric-row">
+          <div class="metric-cell" style="grid-column: 1 / -1;">
+            <div class="metric-value" style="font-size:1.5rem; display:flex; align-items:baseline; gap:0.3rem;"><span data-target="78">0</span><span style="font-size:0.9rem;">%</span> <span style="font-size:0.75rem; color: rgba(255,255,255,0.4); font-family:var(--font-mono); letter-spacing:0.06em; margin-left:0.5rem;">Avg. Manual QA Reduction</span></div>
+            <div class="metric-label">Through AI-Driven Frameworks</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="trust-bar">
+    <span class="trust-label">Trusted by</span>
+    <div class="trust-clients">
+      <span class="trust-client">Microsoft</span>
+      <span class="trust-client">Deloitte</span>
+      <span class="trust-client">Accenture</span>
+      <span class="trust-client">Cognizant</span>
+      <span class="trust-client">Capgemini</span>
+      <span class="trust-client">Oracle</span>
+      <span class="trust-client">Dell</span>
+      <span class="trust-client" style="color:rgba(255,255,255,0.18); font-style:italic; font-weight:400;">+143 more</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-sidebar reveal">
+      <div class="profile-card">
+        <div class="profile-banner"></div>
+        <div class="profile-avatar">NW</div>
+        <div class="profile-info">
+          <div class="profile-name">Nilesh Wadkar</div>
+          <div class="profile-title">AI QA Architect · Corporate Trainer · Consultant</div>
+          <div class="profile-tags">
+            <span class="ptag">QA Transformation</span>
+            <span class="ptag">AI Automation</span>
+            <span class="ptag">RPA</span>
+            <span class="ptag">Enterprise Training</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-quick-stats">
+        <div class="quick-stat">
+          <span class="qs-label">Specialization</span>
+          <span class="qs-val">AI-Driven QA</span>
+        </div>
+        <div class="quick-stat">
+          <span class="qs-label">Domain</span>
+          <span class="qs-val">Automation & RPA</span>
+        </div>
+        <div class="quick-stat">
+          <span class="qs-label">Training Format</span>
+          <span class="qs-val">Corporate Workshops</span>
+        </div>
+        <div class="quick-stat">
+          <span class="qs-label">Consulting Focus</span>
+          <span class="qs-val">Scalable QA Architecture</span>
+        </div>
+        <div class="quick-stat">
+          <span class="qs-label">Location</span>
+          <span class="qs-val">Global (Remote / Onsite)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-content reveal reveal-delay-1">
+      <div class="section-eyebrow">About</div>
+      <h2 class="section-heading">Shaping the Future of<br><em>Quality Engineering</em></h2>
+      <p>A highly experienced Corporate Trainer and AI QA Consultant with 25+ years of deep expertise in Automation Testing, RPA, and Data Engineering. I specialize in enterprise training, AI-driven QA transformation, and building scalable automation frameworks that deliver lasting business outcomes.</p>
+      <p>My career spans global organizations — from mid-market innovators to Fortune 500 enterprises — where I've led QA modernization journeys, trained thousands of professionals, and built consulting practices that integrate cutting-edge AI capabilities into traditional quality engineering.</p>
+      <p>I don't just teach tools. I drive transformation. Whether it's embedding AI agents into test pipelines or rethinking an enterprise QA strategy from the ground up, my focus is always on business impact and sustainable quality at scale.</p>
+      <div class="highlight-grid">
+        <div class="highlight-box">
+          <div class="hb-label">Specialization</div>
+          <div class="hb-val">AI-Driven QA Transformation</div>
+        </div>
+        <div class="highlight-box">
+          <div class="hb-label">Domain</div>
+          <div class="hb-val">Enterprise Automation & RPA</div>
+        </div>
+        <div class="highlight-box">
+          <div class="hb-label">Training Format</div>
+          <div class="hb-val">Corporate & Executive Workshops</div>
+        </div>
+        <div class="highlight-box">
+          <div class="hb-label">Consulting Focus</div>
+          <div class="hb-val">Scalable QA Architecture</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI INNOVATION -->
+<section id="innovation">
+  <div class="inno-intro">
+    <div class="inno-intro-text reveal">
+      <div class="section-eyebrow">Differentiator</div>
+      <h2 class="section-heading">AI-Powered QA<br><em>Innovation</em></h2>
+    </div>
+    <p class="section-sub reveal reveal-delay-1">Leading the next generation of quality engineering through pioneering AI-native approaches that go far beyond traditional automation paradigms.</p>
+  </div>
+  <div class="innovation-grid">
+    <div class="inno-card reveal">
+      <div class="inno-num">01 / 04</div>
+      <div class="inno-icon-wrap">🎭</div>
+      <div class="inno-title">AI-Driven Playwright Automation Agent</div>
+      <div class="inno-desc">A fully autonomous AI agent that generates, executes, and self-heals Playwright test scripts — reducing manual test creation effort by up to 80% while improving coverage and reliability.</div>
+      <span class="inno-badge">Autonomous Testing</span>
+    </div>
+    <div class="inno-card reveal reveal-delay-1">
+      <div class="inno-num">02 / 04</div>
+      <div class="inno-icon-wrap">🔗</div>
+      <div class="inno-title">MCP Server Integration for QA Workflows</div>
+      <div class="inno-desc">Pioneering Model Context Protocol server integration to connect AI tools directly into QA pipelines — enabling real-time context-aware test intelligence and adaptive workflow execution.</div>
+      <span class="inno-badge">MCP Architecture</span>
+    </div>
+    <div class="inno-card reveal reveal-delay-2">
+      <div class="inno-num">03 / 04</div>
+      <div class="inno-icon-wrap">✨</div>
+      <div class="inno-title">AI-Assisted Test Generation with Copilot</div>
+      <div class="inno-desc">Leveraging GitHub Copilot and advanced AI prompting strategies to accelerate test design, improve code quality, and enable even non-technical stakeholders to contribute to test authoring.</div>
+      <span class="inno-badge">Copilot Enablement</span>
+    </div>
+    <div class="inno-card reveal reveal-delay-3">
+      <div class="inno-num">04 / 04</div>
+      <div class="inno-icon-wrap">🔄</div>
+      <div class="inno-title">Agentic AI QA Lifecycle</div>
+      <div class="inno-desc">A complete agentic framework spanning Story → Plan → Execute → Report: AI agents collaborate throughout the SDLC, autonomously interpreting requirements, designing test plans, running suites, and generating intelligent reports.</div>
+      <span class="inno-badge">End-to-End Agentics</span>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-intro">
+    <div>
+      <div class="section-eyebrow">Services</div>
+      <h2 class="section-heading">Enterprise Consulting<br>&amp; Training Solutions</h2>
+    </div>
+    <p class="section-sub">Comprehensive QA transformation services tailored for enterprise environments — from strategy and upskilling through hands-on implementation.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="sv-num">01 / 04</div>
+      <span class="sv-icon">🎓</span>
+      <div class="sv-title">Corporate Training Programs</div>
+      <div class="sv-row">
+        <div class="sv-row-label">Problem</div>
+        <div class="sv-row-text">QA teams lack modern automation skills, creating bottlenecks and technical debt that slow delivery cycles.</div>
+      </div>
+      <div class="sv-row">
+        <div class="sv-row-label">Solution</div>
+        <div class="sv-row-text">Customized, hands-on training programs in Selenium, Playwright, Cypress, AI tools — designed for real enterprise contexts.</div>
+      </div>
+      <div class="sv-row">
+        <div class="sv-row-label">Outcome</div>
+        <div class="sv-row-text">Teams upskilled in weeks, not months — with frameworks and confidence to scale autonomously.</div>
+      </div>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="sv-num">02 / 04</div>
+      <span class="sv-icon">🤖</span>
+      <div class="sv-title">AI QA Transformation Consulting</div>
+      <div class="sv-row">
+        <div class="sv-row-label">Problem</div>
+        <div class="sv-row-text">Organizations struggle to integrate AI into QA without a clear strategy, ROI model, or technical roadmap.</div>
+      </div>
+      <div class="sv-row">
+        <div class="sv-row-label">Solution</div>
+        <div class="sv-row-text">End-to-end AI QA transformation: from assessment and strategy through agentic pipeline design and implementation.</div>
+      </div>
+      <div class="sv-row">
+        <div class="sv-row-label">Outcome</div>
+        <div class="sv-row-text">60–80% reduction in manual testing effort; measurable improvement in quality velocity and defect detection.</div>
+      </div>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="sv-num">03 / 04</div>
+      <span class="sv-icon">⚙️</span>
+      <div class="sv-title">Test Automation Framework Design</div>
+      <div class="sv-row">
+        <div class="sv-row-label">Problem</div>
+        <div class="sv-row-text">Fragile, inconsistent automation frameworks that break with every release and are impossible to maintain.</div>
+      </div>
+      <div class="sv-row">
+        <div class="sv-row-label">Solution</div>
+        <div class="sv-row-text">Architecture and implementation of enterprise-grade, maintainable frameworks with built-in AI self-healing capabilities.</div>
+      </div>
+      <div class="sv-row">
+        <div class="sv-row-label">Outcome</div>
+        <div class="sv-row-text">Robust, scalable test infrastructure that grows with the product — not against it.</div>
+      </div>
+    </div>
+    <div class="service-card reveal reveal-delay-3">
+      <div class="sv-num">04 / 04</div>
+      <span class="sv-icon">🔁</span>
+      <div class="sv-title">RPA &amp; Process Automation Solutions</div>
+      <div class="sv-row">
+        <div class="sv-row-label">Problem</div>
+        <div class="sv-row-text">Repetitive manual processes consuming critical engineering and business operations capacity.</div>
+      </div>
+      <div class="sv-row">
+        <div class="sv-row-label">Solution</div>
+        <div class="sv-row-text">End-to-end RPA implementation using UiPath, Automation Anywhere, and Blue Prism — with AI augmentation for intelligent process handling.</div>
+      </div>
+      <div class="sv-row">
+        <div class="sv-row-label">Outcome</div>
+        <div class="sv-row-text">40–70% operational cost reduction; human effort redirected to high-value strategic work.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section id="clients">
+  <div class="reveal" style="text-align:center; max-width:600px; margin: 0 auto 1.5rem;">
+    <div class="section-eyebrow" style="justify-content:center;">Trusted By</div>
+    <h2 class="section-heading" style="color:var(--navy);">Leading Global Enterprises</h2>
+    <p class="clients-sub">Delivered training and consulting solutions to 150+ global organizations across sectors</p>
+  </div>
+  <div class="clients-grid reveal">
+    <div class="client-cell"><span class="client-name">Microsoft</span></div>
+    <div class="client-cell"><span class="client-name">Deloitte</span></div>
+    <div class="client-cell"><span class="client-name">Accenture</span></div>
+    <div class="client-cell"><span class="client-name">Cognizant</span></div>
+    <div class="client-cell"><span class="client-name">Capgemini</span></div>
+    <div class="client-cell"><span class="client-name">Oracle</span></div>
+    <div class="client-cell"><span class="client-name">Dell</span></div>
+  </div>
+  <p class="clients-note reveal">and 143+ more enterprises worldwide</p>
+</section>
+
+<!-- CASE STUDIES -->
+<section id="cases">
+  <div class="reveal" style="text-align:center; max-width:600px; margin: 0 auto 4rem;">
+    <div class="section-eyebrow" style="justify-content:center;">Case Studies</div>
+    <h2 class="section-heading" style="text-align:center;">Impact <em>in Practice</em></h2>
+  </div>
+  <div class="cases-grid">
+    <div class="case-card reveal">
+      <span class="case-tag">AI Automation</span>
+      <h3 class="case-title">AI QA Agent for End-to-End Automation</h3>
+      <div class="case-section">
+        <div class="case-section-label">Problem</div>
+        <div class="case-section-text">A fintech enterprise was spending 65% of sprint time on manual regression testing, slowing releases to monthly cycles.</div>
+      </div>
+      <div class="case-section">
+        <div class="case-section-label">Approach</div>
+        <div class="case-section-text">Designed and deployed an autonomous AI agent using Playwright + MCP Server that interprets user stories, generates test plans, executes suites, and produces AI-narrated reports.</div>
+      </div>
+      <div class="case-result">
+        <div class="case-section-label">Business Impact</div>
+        <div class="case-section-text">Release cycles reduced from monthly to weekly. 78% reduction in manual QA effort. Defect escape rate dropped by 45%.</div>
+      </div>
+    </div>
+    <div class="case-card reveal reveal-delay-1">
+      <span class="case-tag">Enterprise Training</span>
+      <h3 class="case-title">Enterprise QA Upskilling Program</h3>
+      <div class="case-section">
+        <div class="case-section-label">Problem</div>
+        <div class="case-section-text">A global consulting firm's 500-person QA practice was using outdated tooling and lacked modern automation competency, limiting client engagement scope.</div>
+      </div>
+      <div class="case-section">
+        <div class="case-section-label">Approach</div>
+        <div class="case-section-text">Designed a multi-track curriculum covering Selenium → Playwright → AI-assisted testing, delivered as 12-week cohort programs with hands-on labs and capstone projects.</div>
+      </div>
+      <div class="case-result">
+        <div class="case-section-label">Business Impact</div>
+        <div class="case-section-text">500+ engineers upskilled across 8 countries. The firm expanded into 3 new service lines. Training ROI measured at 4.2x within 6 months.</div>
+      </div>
+    </div>
+    <div class="case-card reveal reveal-delay-2">
+      <span class="case-tag">RPA Implementation</span>
+      <h3 class="case-title">RPA Implementation for Business Efficiency</h3>
+      <div class="case-section">
+        <div class="case-section-label">Problem</div>
+        <div class="case-section-text">A manufacturing conglomerate's finance and ops teams spent 3,000+ hours/month on manual data reconciliation and report generation across 12 systems.</div>
+      </div>
+      <div class="case-section">
+        <div class="case-section-label">Approach</div>
+        <div class="case-section-text">Led end-to-end RPA implementation using UiPath with AI-augmented exception handling — automating 18 core business processes with full audit trails.</div>
+      </div>
+      <div class="case-result">
+        <div class="case-section-label">Business Impact</div>
+        <div class="case-section-text">2,400+ hours/month recovered. Processing errors reduced to near-zero. Payback period of 4 months on full implementation investment.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="reveal" style="text-align:center; max-width:600px; margin: 0 auto 4rem;">
+    <div class="section-eyebrow" style="justify-content:center;">Technology Stack</div>
+    <h2 class="section-heading" style="text-align:center;">Skills &amp; <em>Technologies</em></h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-group reveal">
+      <div class="skill-group-label">Automation Testing</div>
+      <div class="skill-pills">
+        <span class="skill-pill">Selenium</span>
+        <span class="skill-pill">Playwright</span>
+        <span class="skill-pill">Cypress</span>
+        <span class="skill-pill">Appium</span>
+        <span class="skill-pill">TestNG</span>
+        <span class="skill-pill">JUnit</span>
+      </div>
+    </div>
+    <div class="skill-group reveal reveal-delay-1">
+      <div class="skill-group-label">AI &amp; Modern Tools</div>
+      <div class="skill-pills">
+        <span class="skill-pill">GitHub Copilot</span>
+        <span class="skill-pill">MCP Server</span>
+        <span class="skill-pill">AI Testing Tools</span>
+        <span class="skill-pill">LLM Integration</span>
+        <span class="skill-pill">Agentic Workflows</span>
+      </div>
+    </div>
+    <div class="skill-group reveal reveal-delay-2">
+      <div class="skill-group-label">RPA Platforms</div>
+      <div class="skill-pills">
+        <span class="skill-pill">UiPath</span>
+        <span class="skill-pill">Automation Anywhere</span>
+        <span class="skill-pill">Blue Prism</span>
+        <span class="skill-pill">Power Automate</span>
+      </div>
+    </div>
+    <div class="skill-group reveal reveal-delay-3">
+      <div class="skill-group-label">Data &amp; ETL</div>
+      <div class="skill-pills">
+        <span class="skill-pill">Azure Data Factory</span>
+        <span class="skill-pill">Databricks</span>
+        <span class="skill-pill">PySpark</span>
+        <span class="skill-pill">SQL</span>
+        <span class="skill-pill">Python</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" style="background:var(--off-white); border-top:1px solid var(--border);">
+  <div class="reveal" style="text-align:center; max-width:600px; margin: 0 auto 4rem;">
+    <div class="section-eyebrow" style="justify-content:center;">Testimonials</div>
+    <h2 class="section-heading" style="text-align:center;">What <em>Clients Say</em></h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-top">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote-mark">"</div>
+      </div>
+      <p class="testi-text">Nilesh completely transformed how our QA team approaches automation. His ability to blend AI concepts with practical, hands-on implementation is unlike anything we've seen. The ROI was evident within weeks of training completion.</p>
+      <div class="testi-divider"></div>
+      <div class="testi-author">
+        <div class="testi-avatar">RK</div>
+        <div>
+          <div class="testi-name">Rajesh Kumar</div>
+          <div class="testi-role">VP Engineering, Global Fintech Firm</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal reveal-delay-1">
+      <div class="testi-top">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote-mark">"</div>
+      </div>
+      <p class="testi-text">We brought Nilesh in to upskill 200 QA engineers across three countries. Not only did he deliver exceptional content, but he understood our business context and tailored everything to maximize relevance and impact. Truly world-class.</p>
+      <div class="testi-divider"></div>
+      <div class="testi-author">
+        <div class="testi-avatar">SM</div>
+        <div>
+          <div class="testi-name">Sanya Mehta</div>
+          <div class="testi-role">Head of QA Practice, Tier-1 Consulting</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal reveal-delay-2">
+      <div class="testi-top">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote-mark">"</div>
+      </div>
+      <p class="testi-text">The AI QA framework Nilesh designed for us isn't just an automation tool — it's a competitive advantage. His vision for agentic testing workflows is 2–3 years ahead of what the market is discussing. We're now leading in this space.</p>
+      <div class="testi-divider"></div>
+      <div class="testi-author">
+        <div class="testi-avatar">AP</div>
+        <div>
+          <div class="testi-name">Arjun Patel</div>
+          <div class="testi-role">CTO, Enterprise Software Company</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-eyebrow reveal" style="justify-content:center; color:var(--accent-light);">Let's Connect</div>
+    <h2 class="contact-headline reveal reveal-delay-1">Ready to <em>Transform</em><br>Your QA Strategy?</h2>
+    <p class="contact-sub reveal reveal-delay-2">Whether you're looking to upskill your team, architect an AI-driven QA pipeline, or implement enterprise automation — let's build something extraordinary together.</p>
+    <div class="contact-links reveal reveal-delay-3">
+      <a href="mailto:nileshw12@gmail.com" class="contact-link">
+        <span class="contact-icon">✉</span>
+        nileshw12@gmail.com
+      </a>
+      <a href="https://www.linkedin.com/in/nileshwadkar/" target="_blank" class="contact-link">
+        <span class="contact-icon" style="font-size:0.75rem; font-weight:700;">in</span>
+        linkedin.com/in/nileshwadkar
+      </a>
+    </div>
+    <div class="contact-btns reveal reveal-delay-4">
+      <a href="mailto:nileshw12@gmail.com?subject=Consultation Request" class="btn-primary" style="background:var(--blue-bright); box-shadow:0 4px 16px rgba(37,99,235,0.4);">Book a Consultation</a>
+      <a href="mailto:nileshw12@gmail.com?subject=Training Session Inquiry" class="btn-outline">Book a Training Session</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-brand-name">Nilesh Wadkar</div>
+    <div class="footer-brand-title">AI-Driven QA Solutions Architect · Corporate Trainer · Consultant</div>
+  </div>
+  <div class="footer-links">
+    <a href="mailto:nileshw12@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/nileshwadkar/" target="_blank">LinkedIn</a>
+    <a href="#hero">Back to Top ↑</a>
+  </div>
+  <div class="footer-copy">© 2025 Nilesh Wadkar. All rights reserved.</div>
+</footer>
+
+<script>
+  // Nav scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -50px 0px' });
+  revealEls.forEach(el => observer.observe(el));
+
+  // Counter animation
+  const counters = document.querySelectorAll('[data-target]');
+  let started = false;
+
+  const runCounters = () => {
+    if (started) return;
+    started = true;
+    counters.forEach(counter => {
+      const target = parseInt(counter.dataset.target);
+      const dur = 1800;
+      const step = target / (dur / 16);
+      let current = 0;
+      const timer = setInterval(() => {
+        current = Math.min(current + step, target);
+        counter.textContent = Math.floor(current);
+        if (current >= target) clearInterval(timer);
+      }, 16);
+    });
+  };
+
+  const heroObserver = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) runCounters();
+  }, { threshold: 0.3 });
+  const metricsCard = document.querySelector('.metrics-card');
+  if (metricsCard) heroObserver.observe(metricsCard);
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+</body>
+</html>
